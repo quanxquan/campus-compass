@@ -3,6 +3,7 @@ import { CheckCircle2, Circle, ChevronDown, Calendar, ArrowRight } from "lucide-
 import { clsx } from "clsx";
 import type { StageWithTasks } from "@shared/schema";
 import { useProgressStore } from "@/hooks/use-roadmap";
+import { TuitionCalculator } from "./TuitionCalculator";
 
 interface StageCardProps {
   stage: StageWithTasks;
@@ -154,6 +155,10 @@ export function StageCard({ stage, isOpen, onToggle, index }: StageCardProps) {
                   );
                 })}
               </div>
+
+              {stage.slug === "tuition" && (
+                <TuitionCalculator />
+              )}
 
               {isStageComplete ? (
                 <div className="mt-6 flex items-center justify-center p-4 bg-green-50 rounded-lg border border-green-100 text-green-700 text-sm font-medium">

@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRoadmap } from "@/hooks/use-roadmap";
 import { Header } from "@/components/Header";
 import { StageCard } from "@/components/StageCard";
 import { Footer } from "@/components/Footer";
 import { EmptyState } from "@/components/EmptyState";
+import { StudentPerks } from "@/components/StudentPerks";
 import { Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -50,7 +51,7 @@ export default function Home() {
     <div className="min-h-screen bg-slate-50 font-sans">
       <Header totalTasks={totalTasks} />
 
-      <main className="max-w-5xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+      <main className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
         {/* Hero Section */}
         <div className="py-8 sm:py-12 mb-4">
           <motion.div 
@@ -71,35 +72,46 @@ export default function Home() {
           </motion.div>
         </div>
 
-        {/* Roadmap Stages */}
-        <div className="space-y-4 sm:space-y-6 relative z-10">
-          {!stages || stages.length === 0 ? (
-            <EmptyState />
-          ) : (
-            stages.map((stage, index) => (
-              <StageCard
-                key={stage.id}
-                stage={stage}
-                index={index}
-                isOpen={openStageIndex === index}
-                onToggle={() => handleToggle(index)}
-              />
-            ))
-          )}
-        </div>
-
-        {/* Encouragement / Bottom CTA */}
-        {totalTasks > 0 && (
-          <div className="mt-16 text-center">
-             <div className="inline-flex flex-col items-center p-8 bg-white rounded-2xl border border-slate-100 shadow-xl shadow-slate-200/50 max-w-2xl mx-auto">
-               <h3 className="font-serif font-bold text-2xl text-primary mb-2">Need help?</h3>
-               <p className="text-slate-500 mb-6">Our admissions counselors are available 9am-5pm EST to assist you with any questions.</p>
-               <button className="px-6 py-3 bg-primary text-white rounded-xl font-medium shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5 transition-all duration-200">
-                 Contact Admissions
-               </button>
-             </div>
+        {/* Main Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+          {/* Roadmap Stages - Main Column */}
+          <div className="lg:col-span-2 space-y-4 sm:space-y-6 relative z-10">
+            {!stages || stages.length === 0 ? (
+              <EmptyState />
+            ) : (
+              stages.map((stage, index) => (
+                <StageCard
+                  key={stage.id}
+                  stage={stage}
+                  index={index}
+                  isOpen={openStageIndex === index}
+                  onToggle={() => handleToggle(index)}
+                />
+              ))
+            )}
           </div>
-        )}
+
+          {/* Sidebar - Student Perks */}
+          <div className="lg:col-span-1">
+            <div className="lg:sticky lg:top-24 space-y-6">
+              <StudentPerks />
+              
+              {/* Encouragement CTA - Now in sidebar on desktop */}
+              {totalTasks > 0 && (
+                <div className="p-6 bg-white rounded-xl border border-slate-100 shadow-lg">
+                  <h3 className="font-serif font-bold text-lg text-primary mb-2">Need help?</h3>
+                  <p className="text-slate-500 text-sm mb-4">Our admissions counselors are available 9am-5pm EST.</p>
+                  <button 
+                    data-testid="button-contact-admissions"
+                    className="w-full px-4 py-2.5 bg-primary text-white rounded-lg font-medium shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/30 hover:-translate-y-0.5 transition-all duration-200 text-sm"
+                  >
+                    Contact Admissions
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
       </main>
 
       <Footer />
