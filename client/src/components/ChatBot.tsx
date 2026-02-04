@@ -77,19 +77,16 @@ export function ChatBot() {
   return (
     <>
       {/* Floating Action Button */}
-      <motion.button
-        data-testid="button-chat-fab"
-        onClick={() => setIsOpen(true)}
-        className={clsx(
-          "fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-primary text-white shadow-lg shadow-primary/30 flex items-center justify-center",
-          "hover:shadow-xl hover:shadow-primary/40 hover:scale-105 transition-all duration-200",
-          isOpen && "hidden"
-        )}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-      >
-        <MessageCircle className="w-6 h-6" />
-      </motion.button>
+      {!isOpen && (
+        <Button
+          data-testid="button-chat-fab"
+          onClick={() => setIsOpen(true)}
+          size="icon"
+          className="fixed bottom-6 right-6 z-50 rounded-full shadow-lg"
+        >
+          <MessageCircle className="w-6 h-6" />
+        </Button>
+      )}
 
       {/* Chat Window */}
       <AnimatePresence>
@@ -137,13 +134,15 @@ export function ChatBot() {
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2 justify-center">
                     {["How do I accept admission?", "Tell me about FAFSA", "What to bring to dorm?"].map((q) => (
-                      <button
+                      <Button
                         key={q}
                         onClick={() => setInput(q)}
-                        className="text-xs px-3 py-1.5 bg-slate-100 text-slate-600 rounded-full hover:bg-slate-200 transition-colors"
+                        variant="secondary"
+                        size="sm"
+                        className="text-xs rounded-full"
                       >
                         {q}
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 </div>
@@ -211,7 +210,6 @@ export function ChatBot() {
                   onClick={sendMessage}
                   disabled={!input.trim() || isLoading}
                   size="icon"
-                  className="h-11 w-11 flex-shrink-0"
                 >
                   {isLoading ? (
                     <Loader2 className="w-4 h-4 animate-spin" />

@@ -4,6 +4,12 @@
 
 A web-based enrollment roadmap application for university students. The app displays a multi-stage checklist that guides new students through enrollment tasks (accepting admission, orientation, financial aid, etc.). Progress is tracked locally and persists across sessions. Built as a full-stack TypeScript application with React frontend and Express backend.
 
+Key Features:
+- 5-stage interactive enrollment roadmap with progress tracking
+- Tuition Estimator calculator (credits, housing, insurance)
+- Student Perks portal with links to education discounts
+- AI Academic Advisor chatbot powered by OpenAI
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
@@ -54,6 +60,11 @@ Preferred communication style: Simple, everyday language.
 - **Radix UI**: Comprehensive primitive components (accordion, dialog, checkbox, etc.)
 - **Lucide React**: Icon library
 - **react-icons**: Additional icons (SiGithub, SiFigma, etc. for student perks section)
+
+### AI Integration
+- **OpenAI**: GPT-4o-mini model for the AI Academic Advisor chatbot
+- API key stored in Replit Secrets as OPENAI_API_KEY
+- Chat endpoint: POST /api/chat with messages array
 
 ### Fonts (External CDN)
 - Google Fonts: Inter (sans-serif), Playfair Display (serif), DM Sans, Fira Code, Geist Mono
