@@ -5,6 +5,7 @@ import { StageCard } from "@/components/StageCard";
 import { Footer } from "@/components/Footer";
 import { EmptyState } from "@/components/EmptyState";
 import { StudentPerks } from "@/components/StudentPerks";
+import { ChatBot } from "@/components/ChatBot";
 import { Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -115,6 +116,7 @@ export default function Home() {
       </main>
 
       <Footer />
+      <ChatBot />
     </div>
   );
 }
