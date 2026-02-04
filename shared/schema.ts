@@ -1,18 +1,29 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+// Define the content structure for the roadmap
+export const stages = pgTable("stages", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  slug: text("slug").notNull(),
+  description: text("description").notNull(),
+  order: integer("order").notNull(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+export const tasks = pgTable("tasks", {
+  id: serial("id").primaryKey(),
+  stageId: integer("stage_id").notNull(),
+  text: text("text").notNull(),
+  order: integer("order").notNull(),
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export const insertStageSchema = createInsertSchema(stages);
+export const insertTaskSchema = createInsertSchema(tasks);
+
+export type Stage = typeof stages.$inferSelect;
+export type Task = typeof tasks.$inferSelect;
+export type InsertStage = z.infer<typeof insertStageSchema>;
+export type InsertTask = z.infer<typeof insertTaskSchema>;
+
+export type StageWithTasks = Stage & { tasks: Task[] };
