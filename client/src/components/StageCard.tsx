@@ -79,7 +79,7 @@ export function StageCard({ stage, isOpen, onToggle, index }: StageCardProps) {
                     ? "bg-green-50 text-green-700 border-green-200" 
                     : "bg-slate-50 text-slate-500 border-slate-200"
                 )}>
-                  {completedStageTasks.length}/{stageTasks.length} Tasks
+                  {completedStageTasks.length}/{stageTasks.length} 项
                 </span>
                 <ChevronDown className={clsx(
                   "w-5 h-5 text-slate-400 transition-transform duration-300",
@@ -164,17 +164,17 @@ export function StageCard({ stage, isOpen, onToggle, index }: StageCardProps) {
                 <div className="mt-6 flex items-center justify-center p-4 bg-green-50 rounded-lg border border-green-100 text-green-700 text-sm font-medium">
                   <span className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4" />
-                    Stage Completed! Excellent work.
+                    此阶段已完成！干得漂亮！
                   </span>
                 </div>
               ) : (
                 <div className="mt-6 flex items-center justify-between text-xs text-slate-400 px-1">
                   <div className="flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5" />
-                    <span>Recommended completion: 2 weeks prior</span>
+                    <span>建议在开学前 2 周完成</span>
                   </div>
                   <div className="flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                    <span>Next steps</span>
+                    <span>下一步</span>
                     <ArrowRight className="w-3 h-3" />
                   </div>
                 </div>

@@ -8,13 +8,13 @@ import { clsx } from "clsx";
 
 const COST_PER_CREDIT = 1200;
 const HOUSING_OPTIONS = [
-  { label: "On-Campus Dorm", value: 12500 },
-  { label: "Off-Campus Shared", value: 8500 },
-  { label: "Living at Home", value: 0 },
+  { label: "校内宿舍", value: 12500 },
+  { label: "校外合租", value: 8500 },
+  { label: "自己解决住宿", value: 0 },
 ];
 const INSURANCE_OPTIONS = [
-  { label: "University Plan", value: 2800 },
-  { label: "Waive (Own Insurance)", value: 0 },
+  { label: "学校保险计划", value: 2800 },
+  { label: "豁免（自备保险）", value: 0 },
 ];
 
 export function TuitionCalculator() {
@@ -39,17 +39,17 @@ export function TuitionCalculator() {
       <CardHeader className="pb-4">
         <CardTitle className="flex items-center gap-2 text-amber-900 font-serif text-lg">
           <Calculator className="w-5 h-5 text-amber-600" />
-          Tuition Estimator
+          学费预估器
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <Label htmlFor="credits" className="text-sm font-medium text-amber-800">
-              Credits per Semester
+              每学期学分数
             </Label>
             <span className="text-sm font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded">
-              {credits} credits
+              {credits} 学分
             </span>
           </div>
           <Slider
@@ -63,13 +63,13 @@ export function TuitionCalculator() {
             className="py-2"
           />
           <p className="text-xs text-amber-700">
-            {formatCurrency(COST_PER_CREDIT)} per credit × {credits} credits ={" "}
+            {formatCurrency(COST_PER_CREDIT)}/学分 × {credits} 学分 ={" "}
             <strong>{formatCurrency(tuitionCost)}</strong>
           </p>
         </div>
 
         <div className="space-y-2">
-          <Label className="text-sm font-medium text-amber-800">Housing</Label>
+          <Label className="text-sm font-medium text-amber-800">住宿</Label>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {HOUSING_OPTIONS.map((option, idx) => (
               <button
@@ -84,14 +84,14 @@ export function TuitionCalculator() {
                 )}
               >
                 <div className="font-medium text-sm text-amber-900">{option.label}</div>
-                <div className="text-xs text-amber-600 mt-1">{formatCurrency(option.value)}/yr</div>
+                <div className="text-xs text-amber-600 mt-1">{formatCurrency(option.value)}/年</div>
               </button>
             ))}
           </div>
         </div>
 
         <div className="space-y-2">
-          <Label className="text-sm font-medium text-amber-800">Health Insurance</Label>
+          <Label className="text-sm font-medium text-amber-800">医疗保险</Label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {INSURANCE_OPTIONS.map((option, idx) => (
               <button
@@ -106,7 +106,7 @@ export function TuitionCalculator() {
                 )}
               >
                 <div className="font-medium text-sm text-amber-900">{option.label}</div>
-                <div className="text-xs text-amber-600 mt-1">{formatCurrency(option.value)}/yr</div>
+                <div className="text-xs text-amber-600 mt-1">{formatCurrency(option.value)}/年</div>
               </button>
             ))}
           </div>
@@ -120,8 +120,8 @@ export function TuitionCalculator() {
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-amber-100 text-xs uppercase tracking-wider font-medium">
-                Estimated Annual Cost
+              <p className="text-amber-100 text-xs tracking-wider font-medium">
+                预估年度费用
               </p>
               <p className="text-2xl sm:text-3xl font-bold font-serif mt-1">
                 {formatCurrency(totalCost)}
@@ -131,22 +131,22 @@ export function TuitionCalculator() {
           </div>
           <div className="mt-3 pt-3 border-t border-amber-500/30 grid grid-cols-3 gap-2 text-xs">
             <div>
-              <span className="text-amber-200">Tuition</span>
+              <span className="text-amber-200">学费</span>
               <p className="font-semibold">{formatCurrency(tuitionCost)}</p>
             </div>
             <div>
-              <span className="text-amber-200">Housing</span>
+              <span className="text-amber-200">住宿</span>
               <p className="font-semibold">{formatCurrency(housingCost)}</p>
             </div>
             <div>
-              <span className="text-amber-200">Insurance</span>
+              <span className="text-amber-200">保险</span>
               <p className="font-semibold">{formatCurrency(insuranceCost)}</p>
             </div>
           </div>
         </motion.div>
 
         <p className="text-xs text-amber-600 text-center">
-          This is an estimate only. Actual costs may vary based on meal plans, fees, and course materials.
+          以上仅为预估，实际费用可能因 Meal Plan、杂费和教材等有所不同。
         </p>
       </CardContent>
     </Card>

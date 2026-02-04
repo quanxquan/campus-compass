@@ -6,43 +6,43 @@ import { motion } from "framer-motion";
 
 const PERKS = [
   {
-    name: "GitHub Education",
-    description: "Free GitHub Pro, Copilot, and dev tools",
+    name: "GitHub 学生包",
+    description: "免费 GitHub Pro、Copilot 及开发工具",
     url: "https://education.github.com/pack",
     icon: SiGithub,
     color: "bg-slate-900 text-white",
   },
   {
-    name: "Figma for Education",
-    description: "Free Figma Professional plan",
+    name: "Figma 教育版",
+    description: "免费 Figma Professional 账户",
     url: "https://www.figma.com/education/",
     icon: SiFigma,
     color: "bg-purple-500 text-white",
   },
   {
-    name: "Canva for Education",
-    description: "Premium design tools for free",
+    name: "Canva 教育版",
+    description: "免费 Premium 设计工具",
     url: "https://www.canva.com/education/",
     icon: SiCanva,
     color: "bg-cyan-500 text-white",
   },
   {
-    name: "Notion for Students",
-    description: "Free Plus plan with .edu email",
+    name: "Notion 学生版",
+    description: "用 .edu 邮箱免费升级 Plus",
     url: "https://www.notion.so/students",
     icon: SiNotion,
     color: "bg-slate-800 text-white",
   },
   {
-    name: "Spotify Premium Student",
-    description: "50% off Spotify, Hulu & more",
+    name: "Spotify 学生优惠",
+    description: "半价 Spotify Premium",
     url: "https://www.spotify.com/us/student/",
     icon: SiSpotify,
     color: "bg-green-500 text-white",
   },
   {
-    name: "Microsoft 365 Education",
-    description: "Free Office apps & cloud storage",
+    name: "Microsoft 365 教育版",
+    description: "免费 Office 全家桶 + 云存储",
     url: "https://www.microsoft.com/en-us/education/products/office",
     icon: Laptop,
     color: "bg-blue-600 text-white",
@@ -55,11 +55,11 @@ export function StudentPerks() {
       <CardHeader className="pb-4">
         <CardTitle className="flex items-center gap-2 text-indigo-900 font-serif text-lg">
           <Gift className="w-5 h-5 text-indigo-600" />
-          Student Perks
+          学生福利
           <Sparkles className="w-4 h-4 text-amber-500" />
         </CardTitle>
         <p className="text-sm text-indigo-600 mt-1">
-          Exclusive discounts and free tools with your .edu email
+          用 .edu 邮箱解锁专属优惠和免费工具
         </p>
       </CardHeader>
       <CardContent>
@@ -94,7 +94,7 @@ export function StudentPerks() {
           ))}
         </div>
         <p className="text-xs text-indigo-500 text-center mt-4">
-          Verify with your university email to unlock these benefits
+          使用学校邮箱验证即可解锁以上福利
         </p>
       </CardContent>
     </Card>

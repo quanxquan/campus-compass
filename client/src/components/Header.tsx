@@ -21,16 +21,16 @@ export function Header({ totalTasks }: HeaderProps) {
             </div>
             <div>
               <h1 className="text-xl font-bold text-primary leading-none">
-                North State University
+                北州大学 North State
               </h1>
-              <p className="text-xs text-muted-foreground mt-1 font-sans uppercase tracking-wider font-medium">
-                Enrollment Guide 2025
+              <p className="text-xs text-muted-foreground mt-1 font-sans tracking-wider font-medium">
+                留学生入学指南 2025
               </p>
             </div>
           </div>
           <div className="hidden sm:block text-right">
             <span className="text-sm font-medium text-primary block">
-              {completedCount} of {totalTasks} tasks completed
+              已完成 {completedCount} / {totalTasks} 项任务
             </span>
           </div>
         </div>
@@ -47,9 +47,9 @@ export function Header({ totalTasks }: HeaderProps) {
           <div className="absolute top-0 left-0 h-full w-full bg-gradient-to-b from-white/20 to-transparent pointer-events-none" />
         </div>
         
-        <div className="flex justify-between mt-1.5 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider sm:hidden">
+        <div className="flex justify-between mt-1.5 text-[10px] font-semibold text-muted-foreground tracking-wider sm:hidden">
           <span>0%</span>
-          <span>{progress}% Complete</span>
+          <span>进度 {progress}%</span>
           <span>100%</span>
         </div>
       </div>

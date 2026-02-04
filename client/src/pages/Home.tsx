@@ -24,7 +24,7 @@ export default function Home() {
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center gap-4">
         <Loader2 className="w-10 h-10 text-primary animate-spin" />
-        <p className="text-muted-foreground font-serif animate-pulse">Loading your guide...</p>
+        <p className="text-muted-foreground font-serif animate-pulse">正在加载入学指南...</p>
       </div>
     );
   }
@@ -33,13 +33,13 @@ export default function Home() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-red-50 p-4">
         <div className="bg-white p-8 rounded-xl shadow-xl border border-red-100 max-w-md text-center">
-          <h2 className="text-2xl font-serif font-bold text-red-800 mb-2">Something went wrong</h2>
+          <h2 className="text-2xl font-serif font-bold text-red-800 mb-2">出错了</h2>
           <p className="text-red-600 mb-6">{error.message}</p>
           <button 
             onClick={() => window.location.reload()}
             className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium shadow-lg shadow-red-200"
           >
-            Try Again
+            重试
           </button>
         </div>
       </div>
@@ -60,15 +60,15 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent-foreground border border-accent/20 text-xs font-bold uppercase tracking-wider mb-4 shadow-sm">
-              Incoming Class of 2029
+            <span className="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent-foreground border border-accent/20 text-xs font-bold tracking-wider mb-4 shadow-sm">
+              2029 届新生
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-primary font-serif tracking-tight leading-tight mb-4">
-              Your Journey Starts <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-800 to-accent">Here.</span>
+              你的留学之旅<span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-800 to-accent">从这里开始</span>
             </h1>
             <p className="text-lg sm:text-xl text-slate-600 max-w-2xl leading-relaxed">
-              Welcome to campus! Use this interactive guide to track your enrollment progress. 
-              Complete these 5 stages to ensure you're ready for your first day.
+              欢迎来到北州大学！使用这份互动指南来追踪你的入学进度。
+              完成以下 5 个阶段，确保你为开学第一天做好充分准备。
             </p>
           </motion.div>
         </div>
@@ -100,13 +100,13 @@ export default function Home() {
               {/* Encouragement CTA - Now in sidebar on desktop */}
               {totalTasks > 0 && (
                 <div className="p-6 bg-white rounded-xl border border-slate-100 shadow-lg">
-                  <h3 className="font-serif font-bold text-lg text-primary mb-2">Need help?</h3>
-                  <p className="text-slate-500 text-sm mb-4">Our admissions counselors are available 9am-5pm EST.</p>
+                  <h3 className="font-serif font-bold text-lg text-primary mb-2">需要帮助？</h3>
+                  <p className="text-slate-500 text-sm mb-4">招生顾问工作时间：美东时间 9am-5pm（北京时间 21:00-次日 5:00）</p>
                   <button 
                     data-testid="button-contact-admissions"
                     className="w-full px-4 py-2.5 bg-primary text-white rounded-lg font-medium shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/30 hover:-translate-y-0.5 transition-all duration-200 text-sm"
                   >
-                    Contact Admissions
+                    联系招生办
                   </button>
                 </div>
               )}

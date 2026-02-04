@@ -59,7 +59,7 @@ export function ChatBot() {
         ...newMessages,
         { 
           role: "assistant", 
-          content: `Sorry, I encountered an error: ${error.message}. Please try again.` 
+          content: `抱歉，出了点问题：${error.message}。请再试一次。` 
         },
       ]);
     } finally {
@@ -105,8 +105,8 @@ export function ChatBot() {
                   <GraduationCap className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm">AI Academic Advisor</h3>
-                  <p className="text-xs text-blue-100">Here to help with enrollment</p>
+                  <h3 className="font-bold text-sm">AI 留学顾问</h3>
+                  <p className="text-xs text-blue-100">随时解答你的入学问题</p>
                 </div>
               </div>
               <Button
@@ -127,13 +127,13 @@ export function ChatBot() {
                   <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                     <GraduationCap className="w-8 h-8 text-primary" />
                   </div>
-                  <h4 className="font-semibold text-slate-700 mb-2">Welcome!</h4>
+                  <h4 className="font-semibold text-slate-700 mb-2">你好！</h4>
                   <p className="text-sm text-slate-500 max-w-[250px]">
-                    I'm your AI Academic Advisor. Ask me anything about the enrollment process, 
-                    orientation, tuition, housing, or your first week of class!
+                    我是你的 AI 留学顾问，可以用中文或英文问我关于入学流程、
+                    Orientation、学费、住宿或开学第一周的任何问题！
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2 justify-center">
-                    {["How do I accept admission?", "Tell me about FAFSA", "What to bring to dorm?"].map((q) => (
+                    {["怎么接受 Offer？", "FAFSA 是什么？", "宿舍要带什么？"].map((q) => (
                       <Button
                         key={q}
                         onClick={() => setInput(q)}
@@ -201,7 +201,7 @@ export function ChatBot() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder="Ask me anything..."
+                  placeholder="有什么问题尽管问..."
                   className="min-h-[44px] max-h-[120px] resize-none text-sm"
                   rows={1}
                 />

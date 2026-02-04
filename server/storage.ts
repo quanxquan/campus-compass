@@ -24,63 +24,63 @@ export class DatabaseStorage implements IStorage {
 
     const roadmapData = [
       {
-        title: "Enrollment",
+        title: "入学确认 Enrollment",
         slug: "enrollment",
-        description: "Complete these official steps to secure your spot.",
+        description: "完成这些官方步骤，确保你的入学名额。",
         tasks: [
-          "Accept Offer of Admission",
-          "Pay Enrollment Deposit",
-          "Submit Final High School Transcripts",
-          "Activate University Email Account",
-          "Submit Immunization Records"
+          "接受 Offer (Accept Admission)",
+          "缴纳入学押金 (Enrollment Deposit)",
+          "提交最终高中成绩单",
+          "激活学校邮箱 (.edu Email)",
+          "提交疫苗接种记录 (Immunization Records)"
         ]
       },
       {
-        title: "Orientation",
+        title: "新生培训 Orientation",
         slug: "orientation",
-        description: "Prepare for campus life and meet your peers.",
+        description: "为校园生活做准备，认识新同学。",
         tasks: [
-          "Register for Orientation Session",
-          "Complete Pre-Orientation Modules",
-          "Meet with Academic Advisor",
-          "Upload Student ID Photo",
-          "Review Student Handbook"
+          "注册 Orientation Session",
+          "完成 Pre-Orientation 在线模块",
+          "与 Academic Advisor 见面",
+          "上传学生证照片 (Student ID Photo)",
+          "阅读学生手册 (Student Handbook)"
         ]
       },
       {
-        title: "Tuition & Fees",
+        title: "学费与费用 Tuition & Fees",
         slug: "tuition",
-        description: "Manage your financial obligations.",
+        description: "处理财务相关事项。",
         tasks: [
-          "Complete FAFSA / Financial Aid",
-          "Review Tuition Bill",
-          "Set Up Payment Plan (if needed)",
-          "Waive/Enroll in Health Insurance",
-          "Apply for Scholarships"
+          "了解 FAFSA / Financial Aid（国际生可跳过）",
+          "查看学费账单 (Tuition Bill)",
+          "设置分期付款计划 (Payment Plan)",
+          "购买或豁免医疗保险 (Health Insurance)",
+          "申请奖学金 (Scholarships)"
         ]
       },
       {
-        title: "Settling In",
+        title: "安顿入住 Settling In",
         slug: "settling-in",
-        description: "Get your living situation sorted.",
+        description: "搞定你的住宿和生活安排。",
         tasks: [
-          "Submit Housing Application",
-          "Select Roommate(s)",
-          "Purchase Dorm Essentials (Bedding, etc.)",
-          "Check Move-In Date & Time",
-          "Register Electronics/Devices on Campus Wi-Fi"
+          "提交住宿申请 (Housing Application)",
+          "选择室友 (Roommate Selection)",
+          "购买宿舍必需品（床上用品等）",
+          "确认 Move-In 日期和时间",
+          "注册校园 Wi-Fi"
         ]
       },
       {
-        title: "First Week of Class",
+        title: "开学第一周 First Week",
         slug: "first-week",
-        description: "Start your academic journey strong.",
+        description: "开启你的学术之旅！",
         tasks: [
-          "Walk Your Class Schedule",
-          "Purchase Textbooks & Supplies",
-          "Attend Campus Organization Fair",
-          "Locate Dining Halls & Library",
-          "Review Syllabi for All Classes"
+          "提前走一遍教室路线",
+          "购买教材和学习用品",
+          "参加社团招新 (Organization Fair)",
+          "找到 Dining Hall 和图书馆",
+          "阅读每门课的 Syllabus"
         ]
       }
     ];
